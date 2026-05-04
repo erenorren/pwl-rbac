@@ -1,0 +1,47 @@
+<h1 class="text-2xl font-bold mb-4">Manajemen Role</h1>
+
+<a href="#" class="bg-blue-600 text-white px-4 py-2 rounded">+ Tambah Role</a>
+
+<table class="min-w-full bg-white mt-4 rounded shadow">
+    <thead class="bg-gray-200">
+        <tr>
+            <th class="py-2 px-4">ID</th>
+            <th class="py-2 px-4">Nama Role</th>
+            <th class="py-2 px-4">Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% roles.forEach(role => { %>
+        <tr class="border-b">
+            <td class="py-2 px-4"><%= role.id %></td>
+            <td class="py-2 px-4"><%= role.name %></td>
+            <td class="py-2 px-4">
+                <form action="/roles/<%= role.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Hapus role?')">
+                    <button type="submit" class="bg-red-600 text-white px-3 py-1 rounded">Hapus</button>
+                </form>
+            </td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<h2 class="text-xl font-bold mt-8 mb-2">Assign Permission ke Role</h2>
+<form action="/roles/assign-permission" method="POST" class="bg-white p-4 rounded shadow max-w-md">
+    <div class="mb-4">
+        <label>Pilih Role</label>
+        <select name="roleId" class="w-full border px-3 py-2 rounded">
+            <% roles.forEach(role => { %>
+            <option value="<%= role.id %>"><%= role.name %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="mb-4">
+        <label>Pilih Permission</label>
+        <select name="permissionId" class="w-full border px-3 py-2 rounded">
+            <% permissions.forEach(perm => { %>
+            <option value="<%= perm.id %>"><%= perm.name %></option>
+            <% }) %>
+        </select>
+    </div>
+    <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">Assign</button>
+</form>
